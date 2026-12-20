@@ -8,7 +8,8 @@
   <meta property="og:title" content="用說話立規矩，把笨 AI 養成頂級特助｜大樹教練 AI 實戰漫畫">
   <meta property="og:description" content="零基礎也能養成不重蹈覆轍的頂級 AI 特助！吳大樹教練 × 店面戰神小馬哥 12 頁實戰漫畫：靈魂檔案立規矩、對照守則自省修正、記憶檔留存經驗。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/og-cover.jpg">
+  <meta property="og:url" content="https://event.bymyway.com/curated/muse-comic/">
+  <meta property="og:image" content="https://event.bymyway.com/curated/muse-comic/images/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@
       --border-subtle: rgba(255, 244, 224, 0.1);
       --shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
       --toolbar-h: 58px;
-      --bottombar-h: 64px;
+      --bottombar-h: 88px;
       --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     }
 
@@ -218,6 +219,15 @@
       .book-title {
         font-size: 13px;
       }
+      .zoom-controls .btn-zoom-step {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --bottombar-h: 96px;
+      }
     }
 
     /* ---------- Flip Mode Stage ---------- */
@@ -225,7 +235,7 @@
       display: none;
       position: fixed;
       top: var(--toolbar-h);
-      bottom: var(--bottombar-h);
+      bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px));
       left: 0;
       right: 0;
       background: var(--stage-bg);
@@ -233,7 +243,7 @@
       overflow: hidden;
       align-items: center;
       justify-content: center;
-      padding: 14px 56px;
+      padding: 12px 20px;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
@@ -335,7 +345,7 @@
     .comic-img {
       display: block;
       max-width: 100%;
-      max-height: calc(100vh - var(--toolbar-h) - var(--bottombar-h) - 32px);
+      max-height: calc(100vh - var(--toolbar-h) - var(--bottombar-h) - env(safe-area-inset-bottom, 0px) - 28px);
       width: auto;
       height: auto;
       object-fit: contain;
@@ -343,70 +353,10 @@
       -webkit-user-drag: none;
     }
 
-    /* Edge hit zones for tapping left/right inside comic */
-    .hit-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 18%;
-      z-index: 6;
-      cursor: pointer;
-    }
-
-    .hit-zone.left { left: 0; }
-    .hit-zone.right { right: 0; }
-
-    .page-card.zoomed .hit-zone {
-      display: none;
-    }
-
-    /* Side Navigation Arrows */
-    .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 15;
-      width: 44px;
-      height: 68px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      color: var(--text);
-      background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(6px);
-      transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
-    }
-
-    .nav-arrow:hover:not(:disabled) {
-      background: var(--accent);
-      color: #141210;
-      transform: translateY(-50%) scale(1.04);
-    }
-
-    .nav-arrow:disabled {
-      opacity: 0.25;
-      cursor: not-allowed;
-    }
-
-    .nav-arrow.prev { left: 8px; }
-    .nav-arrow.next { right: 8px; }
-
     @media (max-width: 640px) {
       .flip-view {
-        padding: 10px 8px;
+        padding: 8px 8px;
       }
-      .nav-arrow {
-        width: 34px;
-        height: 48px;
-        font-size: 18px;
-        border-radius: 9px;
-        opacity: 0.85;
-      }
-      .nav-arrow.prev { left: 4px; }
-      .nav-arrow.next { right: 4px; }
     }
 
     /* ---------- End Card (Page 13) ---------- */
@@ -640,68 +590,38 @@
       margin-top: 28px;
     }
 
-    /* ---------- Bottom Progress Bar ---------- */
+    /* ---------- Bottom Navigation Dock (Flip Mode) ---------- */
     .bottombar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: var(--bottombar-h);
+      min-height: var(--bottombar-h);
       z-index: 40;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 0 16px;
-      background: color-mix(in srgb, var(--bg-elev) 94%, transparent);
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: color-mix(in srgb, var(--bg-elev) 96%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
     }
 
     html[data-mode="scroll"] .bottombar {
       display: none;
     }
 
-    .caption-box {
-      min-width: 0;
-      flex: 1;
-      max-width: 300px;
-    }
-
-    .caption-title {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--text);
-    }
-
-    .caption-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .progress-center {
-      flex: 1.6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 140px;
-    }
-
     .pip-track {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       width: 100%;
-      max-width: 420px;
+      max-width: 960px;
     }
 
     .pip {
@@ -724,15 +644,112 @@
       transform: scaleY(1.35);
     }
 
-    .zoom-controls {
-      display: flex;
+    .bottom-nav-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 4px;
+      gap: 14px;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 136px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-nav-prev {
+      background: var(--bg-elev-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-nav-prev:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav-next {
+      background: var(--accent);
+      color: #141210;
+      border: 1.5px solid var(--accent-strong);
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(212, 168, 83, 0.32);
+    }
+
+    .btn-nav-next:hover:not(:disabled) {
+      background: var(--accent-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(212, 168, 83, 0.42);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .bottom-center-info {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .bottom-page-num {
+      display: none;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .caption-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    .caption-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       flex-shrink: 0;
+      margin-left: 2px;
+      padding-left: 6px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    html[data-mode="scroll"] .zoom-controls {
+      display: none;
     }
 
     .btn-zoom {
-      height: 30px;
+      height: 32px;
       min-width: 30px;
       padding: 0 7px;
       border-radius: 7px;
@@ -749,19 +766,35 @@
       color: var(--accent-strong);
     }
 
-    @media (max-width: 780px) {
-      .caption-box {
+    @media (max-width: 640px) {
+      .bottombar {
+        padding: 9px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+      }
+      .pip-track {
+        gap: 4px;
+      }
+      .bottom-nav-row {
+        gap: 8px;
+      }
+      .btn-nav {
+        min-width: 112px;
+        height: 46px;
+        padding: 0 14px;
+        font-size: 15px;
+      }
+      .bottom-page-num {
+        display: block;
+      }
+      .caption-title, .caption-sub {
         display: none;
       }
     }
 
     @media (max-width: 520px) {
-      .bottombar {
-        padding: 0 10px;
-        gap: 8px;
-      }
-      .pip-track {
-        gap: 3px;
+      .zoom-controls {
+        padding-left: 4px;
+        margin-left: 0;
       }
       .zoom-controls .btn-zoom-step {
         display: none;
@@ -941,6 +974,11 @@
       <button class="btn-tool" id="btnTheme" type="button" title="切換深色／紙本主題">🌙<span class="label-hide-sm"> 深色</span></button>
       <button class="btn-tool" id="btnDirectory" type="button" title="打開目錄">📑<span class="label-hide-sm"> 目錄</span></button>
       <button class="btn-tool" id="btnFullscreen" type="button" title="全螢幕（快捷鍵 F）">⛶</button>
+      <div class="zoom-controls">
+        <button class="btn-zoom btn-zoom-step" id="btnZoomOut" type="button" aria-label="縮小">−</button>
+        <button class="btn-zoom" id="btnZoomReset" type="button" title="點擊放大／還原 100%">100%</button>
+        <button class="btn-zoom btn-zoom-step" id="btnZoomIn" type="button" aria-label="放大">＋</button>
+      </div>
     </div>
   </header>
 
@@ -952,13 +990,10 @@
 
   <!-- Flip Book Stage -->
   <main class="flip-view" id="flipView" aria-label="翻頁漫畫書">
-    <button class="nav-arrow prev" id="btnPrev" type="button" aria-label="上一頁">‹</button>
     <div class="stage-viewport" id="stageViewport">
       <div class="book-frame" id="bookFrame">
         <!-- Page card rendered by JS -->
         <div class="page-card" id="pageCard">
-          <div class="hit-zone left" id="hitLeft" aria-label="上一頁"></div>
-          <div class="hit-zone right" id="hitRight" aria-label="下一頁"></div>
           <div class="comic-img-wrap" id="imgWrap">
             <img class="comic-img" id="comicImg" src="images/page-01.webp" alt="第 1 頁：把 AI 當「人」來溝通">
           </div>
@@ -998,7 +1033,6 @@
         </div>
       </div>
     </div>
-    <button class="nav-arrow next" id="btnNext" type="button" aria-label="下一頁">›</button>
   </main>
 
   <!-- Continuous Scroll Mode -->
@@ -1011,19 +1045,17 @@
     <div class="scroll-end-wrap" id="scrollEndWrap"></div>
   </section>
 
-  <!-- Bottom Progress Bar (Flip Mode) -->
+  <!-- Bottom Navigation Dock (Flip Mode) -->
   <footer class="bottombar" id="bottombar">
-    <div class="caption-box">
-      <div class="caption-title" id="captionTitle">把 AI 當「人」來溝通</div>
-      <div class="caption-sub" id="captionSub">吳大樹教練 × 小馬哥開場</div>
-    </div>
-    <div class="progress-center">
-      <div class="pip-track" id="pipTrack" aria-label="頁面進度"></div>
-    </div>
-    <div class="zoom-controls">
-      <button class="btn-zoom btn-zoom-step" id="btnZoomOut" type="button" aria-label="縮小">−</button>
-      <button class="btn-zoom" id="btnZoomReset" type="button" title="點擊還原 100%">100%</button>
-      <button class="btn-zoom btn-zoom-step" id="btnZoomIn" type="button" aria-label="放大">＋</button>
+    <div class="pip-track" id="pipTrack" aria-label="頁面進度"></div>
+    <div class="bottom-nav-row">
+      <button class="btn-nav btn-nav-prev" id="btnPrev" type="button">← 上一頁</button>
+      <div class="bottom-center-info">
+        <div class="bottom-page-num" id="bottomPageNum">第 1 / 12 頁</div>
+        <div class="caption-title" id="captionTitle">把 AI 當「人」來溝通</div>
+        <div class="caption-sub" id="captionSub">吳大樹教練 × 小馬哥開場</div>
+      </div>
+      <button class="btn-nav btn-nav-next" id="btnNext" type="button">下一頁 →</button>
     </div>
   </footer>
 
@@ -1102,13 +1134,12 @@
       const imgWrap = document.getElementById('imgWrap');
       const comicImg = document.getElementById('comicImg');
       const endCard = document.getElementById('endCard');
-      const hitLeft = document.getElementById('hitLeft');
-      const hitRight = document.getElementById('hitRight');
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const btnRestart = document.getElementById('btnRestart');
       const btnShare = document.getElementById('btnShare');
 
+      const bottomPageNum = document.getElementById('bottomPageNum');
       const captionTitle = document.getElementById('captionTitle');
       const captionSub = document.getElementById('captionSub');
       const pipTrack = document.getElementById('pipTrack');
@@ -1291,10 +1322,12 @@
         if (currentIndex < TOTAL_COMIC) {
           const p = PAGES[currentIndex];
           pageBadge.textContent = `${p.num} / ${TOTAL_COMIC}`;
+          bottomPageNum.textContent = `第 ${p.num} / ${TOTAL_COMIC} 頁`;
           captionTitle.textContent = p.title;
           captionSub.textContent = p.sub;
         } else {
           pageBadge.textContent = '結語';
+          bottomPageNum.textContent = '結語';
           captionTitle.textContent = '全 12 頁閱畢｜三大關鍵步驟';
           captionSub.textContent = '吳大樹教練 × 海餅乾俱樂部';
         }
@@ -1453,8 +1486,6 @@
 
       btnPrev.addEventListener('click', () => goTo(currentIndex - 1));
       btnNext.addEventListener('click', () => goTo(currentIndex + 1));
-      hitLeft.addEventListener('click', () => { if (zoom === 1) goTo(currentIndex - 1); });
-      hitRight.addEventListener('click', () => { if (zoom === 1) goTo(currentIndex + 1); });
       btnRestart.addEventListener('click', () => goTo(0));
       btnShare.addEventListener('click', copyShareLink);
 
@@ -1465,9 +1496,8 @@
         applyZoom();
       });
 
-      // Double-click or click center image to toggle zoom
-      pageCard.addEventListener('dblclick', (e) => {
-        if (e.target.closest('.hit-zone')) return;
+      // Double-click center image to toggle zoom
+      pageCard.addEventListener('dblclick', () => {
         zoom = zoom === 1 ? 2 : 1;
         applyZoom();
       });
